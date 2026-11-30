@@ -1,53 +1,69 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
 <title>Happy Christmas from Aaron</title>
 <style>
-html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:Segoe UI,sans-serif}
-.scene{position:relative;width:100vw;height:100vh;overflow:hidden}
+html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:Segoe UI,Arial,sans-serif}
+#rotate{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#08111f;color:white;z-index:9999;text-align:center}
+#rotate .phone{font-size:5rem;animation:spin 2s infinite ease-in-out}
+@keyframes spin{0%,100%{transform:rotate(0)}50%{transform:rotate(90deg)}}
+.scene{position:relative;width:100vw;height:100vh;overflow:hidden;display:none}
 .bg{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;animation:zoom 30s ease-in-out infinite alternate}
 @keyframes zoom{from{transform:scale(1)}to{transform:scale(1.03)}}
 #snow{position:absolute;inset:0;pointer-events:none}
-.flake{position:absolute;border-radius:50%;background:rgba(255,255,255,.9)}
-.message{position:absolute;left:4%;bottom:5%;color:white;background:rgba(0,0,0,.2);backdrop-filter:blur(8px);padding:14px 18px;border-radius:14px}
-.message h1{margin:0;font-size:clamp(1.3rem,3vw,2.4rem);text-shadow:0 0 10px rgba(255,215,120,.9),0 0 25px rgba(255,215,120,.6)}
-.message p{margin:6px 0 0;font-size:clamp(.9rem,2vw,1.2rem)}
+.flake{position:absolute;border-radius:50%;background:#fff}
+.message{position:absolute;right:3%;top:4%;color:white;background:rgba(0,0,0,.18);padding:12px 16px;border-radius:14px;backdrop-filter:blur(8px)}
+.message h1{margin:0;font-size:clamp(1.1rem,2vw,1.8rem);text-shadow:0 0 10px rgba(255,220,120,.9)}
+.message p{margin:4px 0 0;font-size:.95rem}
 </style>
 </head>
 <body>
-<div class="scene">
-<img class="bg" src="after.png" alt="Christmas Desk">
-<div id="snow"></div>
-<div class="message">
-<h1>🎄 Happy Christmas from Aaron 🎄</h1>
+<div id='rotate'>
+<div class='phone'>📱</div>
+<h2>Rotate your phone</h2>
+<p>For the full Christmas experience</p>
+</div>
+<div class='scene' id='scene'>
+<img class='bg' src='after.png'>
+<div id='snow'></div>
+<div class='message'>
+<h1>🎄 Happy Christmas from Aaron</h1>
 <p>Your good mate in real estate</p>
 </div>
 </div>
 <script>
+const rotate=document.getElementById('rotate');
+const scene=document.getElementById('scene');
+function check(){
+ if(window.innerWidth>window.innerHeight){
+  rotate.style.display='none';
+  scene.style.display='block';
+ }else{
+  rotate.style.display='flex';
+  scene.style.display='none';
+ }
+}
+window.addEventListener('resize',check);
+check();
 const snow=document.getElementById('snow');
-function makeFlake(big=false){
+for(let i=0;i<100;i++){
  const f=document.createElement('div');
+ const s=1+Math.random()*4;
  f.className='flake';
- const size=big?(8+Math.random()*14):(1+Math.random()*4);
- const startX=Math.random()*window.innerWidth;
- const drift=40+Math.random()*120;
- const duration=15+Math.random()*20;
- f.style.width=size+'px';
- f.style.height=size+'px';
- f.style.left=startX+'px';
+ f.style.width=s+'px';
+ f.style.height=s+'px';
+ f.style.left=Math.random()*100+'vw';
  f.style.top='-20px';
- f.style.opacity=big?0.35:(0.2+Math.random()*0.5);
- if(big)f.style.filter='blur(3px)';
+ f.style.opacity=Math.random()*0.6;
+ if(s>3)f.style.filter='blur(2px)';
  snow.appendChild(f);
  f.animate([
  {transform:'translate(0,-20px)'},
- {transform:`translate(${drift}px,${window.innerHeight+40}px)`}
- ],{duration:duration*1000,iterations:Infinity,delay:-Math.random()*duration*1000});
+ {transform:`translate(${40+Math.random()*100}px,110vh)`}
+ ],{duration:(15+Math.random()*15)*1000,iterations:Infinity,delay:-Math.random()*20000});
 }
-for(let i=0;i<70;i++) makeFlake(false);
-for(let i=0;i<12;i++) makeFlake(true);
 </script>
 </body>
 </html>
