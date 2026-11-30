@@ -1,24 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
 <title>Happy Christmas from Aaron</title>
 <style>
-body{margin:0;background:#0f172a;color:#fff;font-family:Arial,sans-serif;text-align:center;}
-.container{max-width:1000px;margin:auto;padding:20px;}
-h1{margin:20px 0 10px;font-size:2.2rem;}
-p{font-size:1.1rem;opacity:.95;}
-img{max-width:100%;height:auto;border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.35);}
-.footer{margin-top:20px;font-style:italic;}
+html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:Arial,sans-serif}
+.hero{position:relative;width:100vw;height:100vh}
+.hero img{width:100%;height:100%;object-fit:cover}
+.overlay{position:absolute;bottom:5%;left:5%;color:white;background:rgba(0,0,0,.35);padding:18px 22px;border-radius:16px;backdrop-filter:blur(4px)}
+.overlay h1{margin:0;font-size:clamp(1.5rem,4vw,3rem)}
+.overlay p{margin:8px 0 0;font-size:clamp(1rem,2vw,1.4rem)}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.snow span{position:absolute;top:-10px;color:white;animation:snow linear infinite;opacity:.9}
+@keyframes snow{from{transform:translateY(-10px)}to{transform:translateY(110vh)}}
 </style>
 </head>
 <body>
-<div class="container">
+<div class='hero'>
+<img src='after.png' alt='Christmas Desk'>
+<div class='snow' id='snow'></div>
+<div class='overlay'>
 <h1>🎄 Happy Christmas from Aaron 🎄</h1>
-<p>Wishing you a safe and happy holiday season.</p>
-<img src="after.png" alt="Christmas Desk">
-<p class="footer">Your good mate in real estate</p>
+<p>Your good mate in real estate</p>
 </div>
+</div>
+<script>
+const snow=document.getElementById('snow');
+for(let i=0;i<120;i++){
+ const s=document.createElement('span');
+ s.innerHTML='❄';
+ s.style.left=Math.random()*100+'%';
+ s.style.fontSize=(8+Math.random()*20)+'px';
+ s.style.animationDuration=(5+Math.random()*10)+'s';
+ s.style.animationDelay=Math.random()*10+'s';
+ snow.appendChild(s);
+}
+</script>
 </body>
 </html>
